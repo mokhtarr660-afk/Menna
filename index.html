@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ منّة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vintage-bg: #d7c9aa;
+            --dark-brown: #3e2723;
+            --paper-color: #fdfaf3;
+            --gold-accent: #a67c00;
+        }
+
+        body {
+            background-color: var(--vintage-bg);
+            background-image: radial-gradient(#c4b594 0.5px, transparent 0.5px);
+            background-size: 10px 10px;
+            color: var(--dark-brown);
+            font-family: 'Amiri', serif;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 15px double var(--dark-brown);
+            margin: 10px;
+            box-sizing: border-box;
+            background: rgba(215, 201, 170, 0.6);
+        }
+
+        h1 { font-size: 4.5rem; margin-bottom: 0; }
+        .sub-title { font-size: 1.5rem; font-style: italic; opacity: 0.8; }
+
+        .container { max-width: 1000px; margin: auto; padding: 40px 20px; }
+        .section-title { text-align: center; font-size: 2.8rem; border-bottom: 2px solid var(--dark-brown); margin: 60px 0; }
+
+        .museum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .photo-frame {
+            background: var(--paper-color);
+            padding: 15px 15px 45px 15px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.15);
+            border: 1px solid #c4b594;
+            transition: 0.3s;
+        }
+
+        .photo-frame:hover { transform: scale(1.02); }
+        
+        .actual-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border: 1px solid #5d4037;
+            filter: sepia(20%);
+        }
+
+        .photo-caption { text-align: center; margin-top: 15px; font-size: 1.2rem; font-style: italic; }
+
+        .envelope-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 50px; }
+        
+        .envelope-box {
+            width: 180px; height: 120px;
+            background: #c4b594;
+            border: 2px solid var(--dark-brown);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-weight: bold; position: relative;
+            transition: 0.4s;
+            font-size: 1.2rem;
+        }
+
+        .envelope-box:hover { transform: translateY(-10px); background: var(--dark-brown); color: var(--vintage-bg); }
+
+        /* قسم زرار الراديو الجديد */
+        .radio-link-container {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            border-top: 2px dashed var(--dark-brown);
+        }
+
+        .radio-btn {
+            display: inline-block;
+            background: var(--dark-brown);
+            color: var(--paper-color);
+            padding: 15px 40px;
+            font-size: 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            border: 2px solid var(--gold-accent);
+            font-family: 'Amiri', serif;
+        }
+
+        .radio-btn:hover {
+            background: var(--gold-accent);
+            color: var(--dark-brown);
+            transform: scale(1.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 100;
+            justify-content: center; align-items: center;
+        }
+
+        .letter-content {
+            background: var(--paper-color);
+            width: 85%; max-width: 500px;
+            padding: 40px;
+            border-radius: 5px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            border: 2px solid var(--gold-accent);
+            text-align: center;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .close-btn { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.5rem; color: var(--dark-brown); }
+
+        footer { text-align: center; padding: 40px; background: var(--dark-brown); color: var(--vintage-bg); margin-top: 80px; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>لـ منّة..</h1>
+        <div class="sub-title">"أحياناً الكلام بيخونّا.. بس القصد دايماً بيكون أنضف بكثير."</div>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">حكايات لسه ما خلصتش</h2>
+        
+        <div class="museum-grid">
+            <div class="photo-frame" style="transform: rotate(-2deg);">
+                <img src="menna.jpeg" class="actual-image" alt="منة">
+                <div class="photo-caption">"حقك عليا في كل لحظة زعل."
+                </div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(1deg);">
+                <img src="omar.jpeg" class="actual-image" alt="عمر">
+                <div class="photo-caption">"ماكانش قصدي أوصّلك الإحساس ده."
+                </div>
+            </div>
+
+            <div class="photo-frame" style="transform: rotate(-1deg);">
+                <img src="menna2.jpeg" class="actual-image" alt="منة 2">
+                <div class="photo-caption">"المكان ده ليكي إنتي وبس."
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">كلام كان لازم يتقال</h2>
+        <div class="envelope-container">
+            <div class="envelope-box" onclick="openLetter(1)">اعتراف بالحق</div>
+            <div class="envelope-box" onclick="openLetter(2)">بصراحة كدة</div>
+            <div class="envelope-box" onclick="openLetter(3)">كلمة أخيرة</div>
+        </div>
+
+        <div class="radio-link-container">
+            <p style="font-size: 1.4rem; font-style: italic;">"دلوقتي.. دعينا ننتقل لأثير ذكرياتنا"</p>
+            <a href="radio.html" class="radio-btn">📻 راديو منّة</a>
+        </div>
+    </div>
+
+    <div id="letterModal" class="modal">
+        <div class="letter-content">
+            <span class="close-btn" onclick="closeLetter()">&times;</span>
+            <p id="letterText" style="font-size: 1.4rem; line-height: 1.8; color: #333;"></p>
+        </div>
+    </div>
+
+    <footer>صُنع بكل صدق لـ منّة | عمر</footer>
+
+    <script>
+        const letters = {
+            1: "أنا قعدت أفكر في الكلام اللي قلته وعرفت قد إيه كان غلط وممكن يوجع. أنا مش ببرر لنفسي، أنا بس عايزك تعرفي إن غلاوتك عندي أكبر بكتير من ساعة غَضب خلّتني ألخبط في الكلام.",
+            2: "بصي، أنا عارف إن الاعتذار مش بيصلح كل حاجه، بس أنا عملت المكان ده مخصوص عشان أقولك إنك مهمة في حياتي، وإن اليوم اللّي بنَقضيه وإحناً مخاصمين بعض بيبقى يوم وحش اوي.",
+            3: "حقك عليا في كل كلمة ضايقتكِ، وأوعدك إني هاخد بالي بعد كدة من أي حاجة بقولها. إحنا بينا حاجات أحلى يكتير من إننا نضيعها في خناق.. يا رب تكوني شوفتي الموقع واتبسطتي بيه."
+        };
+
+        function openLetter(num) {
+            document.getElementById('letterText').innerText = letters[num];
+            document.getElementById('letterModal').style.display = 'flex';
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

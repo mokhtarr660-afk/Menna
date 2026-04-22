@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>راديو منة - أثير الاعتذار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+        }
+
+        /* جسم الراديو الخشبي */
+        .radio-case {
+            width: 450px;
+            background: #5d4037;
+            border-radius: 40px 40px 10px 10px;
+            padding: 25px;
+            box-shadow: 0 25px 0 #3e2723, 0 40px 60px rgba(0,0,0,0.8);
+            border: 8px solid #4e342e;
+            position: relative;
+        }
+
+        .speaker-grill {
+            background: repeating-linear-gradient(90deg, #3e2723, #3e2723 2px, #4e342e 2px, #4e342e 4px);
+            height: 100px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 3px solid #2b1d1a;
+        }
+
+        .tuning-screen {
+            background: #8c9070;
+            height: 80px;
+            border: 5px solid #2b1d1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 30px;
+            position: relative;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        #freq-display {
+            color: #1a1a1a;
+            font-family: 'Amiri', serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .control-panel {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-top: 25px;
+            background: rgba(0,0,0,0.25);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .knob {
+            width: 55px;
+            height: 55px;
+            background: radial-gradient(circle, #666, #111);
+            border: 3px solid #c5a059;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #000;
+            transition: 0.2s;
+        }
+        .knob:active { transform: translateY(3px); box-shadow: none; }
+
+        .station-btns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .s-btn {
+            background: #2b1d1a;
+            color: #c5a059;
+            border: 1px solid #c5a059;
+            padding: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .s-btn:hover { background: #c5a059; color: #1a1a1a; }
+
+        /* نافذة الرسالة */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+        }
+        .modal {
+            background: #fdfaf3;
+            border: 5px solid #c5a059;
+            padding: 25px;
+            width: 80%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 0 30px #000;
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .final-link-btn {
+            background: var(--gold-accent);
+            color: #3e2723;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 30px;
+            display: inline-block;
+            border: 2px solid #3e2723;
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="color: #c5a059; font-family: 'Amiri'; margin-bottom: 15px;">راديو منّة.. دوّري على الرسايل</h2>
+
+    <div class="radio-case">
+        <div class="speaker-grill"></div>
+        <div class="tuning-screen">
+            <div id="freq-display">دوري على المحطة يا منة.. <br> فيه كلام عايز أقولهولك.</div>
+        </div>
+
+        <div class="control-panel">
+            <div style="text-align: center;">
+                <div class="knob" onclick="window.location.href='song.html'"></div>
+                <span style="color:#c5a059; font-size: 0.6rem; display:block; margin-top:5px;">الأغنية الأولى</span>
+            </div>
+            
+            <div class="station-btns">
+                <button class="s-btn" onclick="tune(1)">88.5</button>
+                <button class="s-btn" onclick="tune(2)">92.0</button>
+                <button class="s-btn" onclick="tune(3)">100.1</button>
+                <button class="s-btn" onclick="tune(4)">104.7</button>
+                <button class="s-btn" onclick="tune(5)">107.4</button>
+                <button class="s-btn" onclick="tune(6)">108.0</button>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="knob" style="border-color: #ff4d4d;" onclick="window.location.href='final.html'"></div>
+                <span style="color:#ff4d4d; font-size: 0.6rem; display:block; margin-top:5px;">رسالة الختام</span>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 30px;">
+        <a href="song.html" style="color: #c5a059; text-decoration: none; margin: 0 15px;">🎵 الأغنية</a>
+        <a href="final.html" style="color: #ff4d4d; text-decoration: none; margin: 0 15px; font-weight: bold;">❤️ كلمة أخيرة</a>
+    </div>
+
+    <div id="overlay" class="modal-overlay">
+        <div class="modal">
+            <h3 id="m-title" style="color:#3e2723; border-bottom: 2px solid #c5a059;"></h3>
+            <p id="m-text" style="font-family: 'Amiri'; line-height: 1.8; color:#333; font-size: 1.2rem;"></p>
+            <button onclick="closeM()" style="background:#3e2723; color:#fff; border:none; padding:10px 20px; cursor:pointer; font-weight:bold;">قفل البث</button>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            1: ["كلمة من قلبي", "يا منة، حقك عليا.. الزعل بينا وحش أوي وميستاهلش نضيع وقتنا فيه."],
+            2: ["أثير الصراحة", "أنا عارف إني غلطت في كلامي، بس والله ما كان قصدي أوجعك خالص."],
+            3: ["موجة حنين", "اليوم اللي بنقضيه وإحنا مخاصمين بعض بيبقى أثقل يوم بيمر عليا.. ما تزعليش."],
+            4: ["نبض واحد", "إنتي غالية عندي أوي، وعملت الراديو ده مخصوص عشان أصالحك بطريقة تليق بيكي."],
+            5: ["وعد جدعنة", "أوعدك إني هاخد بالي من كلامي بعد كدة، ومش هخلي حاجة تزعلك مني تاني."],
+            6: ["بث الخلود", "إحنا بينا حاجات أحلى بكتير من خناقة.. يارب نرجع أحسن من الأول."]
+        };
+
+        function tune(id) {
+            document.getElementById('freq-display').innerText = "بيجيب الإشارة...";
+            setTimeout(() => {
+                document.getElementById('m-title').innerText = data[id][0];
+                document.getElementById('m-text').innerText = data[id][1];
+                document.getElementById('overlay').style.display = 'block';
+            }, 600);
+        }
+
+        function closeM() { 
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('freq-display').innerHTML = "دوري تاني.. <br> لسه فيه رسايل.";
+        }
+    </script>
+</body>
+</html>

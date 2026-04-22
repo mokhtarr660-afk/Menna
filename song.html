@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>أغنية لـ منّة | راديو الصلح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --vintage-gold: #c5a059;
+            --radio-brown: #3e2723;
+            --screen-green: #8c9070;
+        }
+
+        body {
+            background-color: #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* تصميم الكاسيت / الراديو */
+        .radio-box {
+            width: 480px;
+            background: #5d4037;
+            border-radius: 20px;
+            padding: 30px;
+            border: 10px solid #4e342e;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9), inset 0 0 20px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* شاشة عرض الكلمات (التردد) */
+        .lyrics-monitor {
+            background: var(--screen-green);
+            height: 120px;
+            border: 6px solid #2b1d1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        #current-lyric {
+            color: #1a1a1a;
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        /* السماعات */
+        .speakers-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .speaker {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #222 30%, #111 70%);
+            border-radius: 50%;
+            border: 4px solid #3e2723;
+        }
+
+        /* لوحة التحكم */
+        .controls-area {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-btn {
+            background: var(--vintage-gold);
+            color: #3e2723;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #8c7139;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .main-btn:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .back-nav {
+            margin-top: 30px;
+            color: var(--vintage-gold);
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed var(--vintage-gold);
+        }
+
+        /* انيميشن اهتزاز الراديو مع الموسيقى */
+        .playing {
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: rotate(0.5deg); }
+            to { transform: rotate(-0.5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h2 style="color: var(--vintage-gold); font-family: 'Amiri'; margin-bottom: 20px;">أثير خاص جداً لـ منّة ❤️</h2>
+
+    <div class="radio-box" id="radioBody">
+        <div class="speakers-container">
+            <div class="speaker"></div>
+            <div class="speaker"></div>
+        </div>
+
+        <div class="lyrics-monitor">
+            <p id="current-lyric">دوسي تشغيل يا منّة.. واسمعي الكلام</p>
+        </div>
+
+        <div class="controls-area">
+            <button class="main-btn" id="playBtn">PLAY 📻</button>
+            <p style="color: var(--vintage-gold); font-size: 0.8rem; margin-top: 10px;">94.5 FM | أثير الحبايب</p>
+        </div>
+    </div>
+
+    <audio id="audioTrack">
+        <source src="music(2).mp3" type="audio/mpeg">
+    </audio>
+
+    <a href="radio.html" class="back-nav">← الرجوع للمحطات</a>
+
+    <script>
+        const audio = document.getElementById('audioTrack');
+        const playBtn = document.getElementById('playBtn');
+        const lyricText = document.getElementById('current-lyric');
+        const radioBody = document.getElementById('radioBody');
+
+        // الكلمات متزامنة بالثانية مع music(2).mp3
+        const lyrics = [
+            { time: 0, text: "اسمعي يا منّة.. الكلام ده من قلبي" },
+            { time: 3.5, text: "كلمة.. كلمة توديك أو كلمة تجيبك" },
+            { time: 8.5, text: "مين اللي قالك إني هسيبك؟" },
+            { time: 13.5, text: "أوعى تصدق إني حبيبك ههون عليه" },
+            { time: 20.5, text: "إرجع.. إرجع وأعقل يا اللي بتسمع" },
+            { time: 25.5, text: "أي كلام يتقالك عني" },
+            { time: 29.5, text: "عمري ما ضيع قلبك مني وأعمل كده ليه؟" },
+            { time: 36.5, text: "قولي.. قولي الاقي انا زيك فين" },
+            { time: 41.5, text: "ياللي ما فيش في جمالك اتنين" },
+            { time: 46.5, text: "هو إحنا عشرة بس يومين؟ ده أنا عايش ليك" },
+            { time: 53.5, text: "وإنت.. إنت حبيبي عارف.." }
+        ];
+
+        playBtn.onclick = function() {
+            if (audio.paused) {
+                audio.play();
+                this.innerText = "STOP ⏸️";
+                radioBody.classList.add('playing');
+            } else {
+                audio.pause();
+                this.innerText = "PLAY 📻";
+                radioBody.classList.remove('playing');
+            }
+        };
+
+        audio.ontimeupdate = function() {
+            const current = audio.currentTime;
+            const activeLine = lyrics.reduce((prev, curr) => {
+                return (current >= curr.time) ? curr : prev;
+            }, lyrics[0]);
+
+            if (activeLine && lyricText.innerText !== activeLine.text) {
+                lyricText.style.opacity = 0;
+                setTimeout(() => {
+                    lyricText.innerText = activeLine.text;
+                    lyricText.style.opacity = 1;
+                }, 200);
+            }
+        };
+
+        audio.onended = function() {
+            playBtn.innerText = "PLAY 📻";
+            radioBody.classList.remove('playing');
+            lyricText.innerText = "يا رب تكون عجبتك يا منّة..";
+        };
+    </script>
+</body>
+</html>
